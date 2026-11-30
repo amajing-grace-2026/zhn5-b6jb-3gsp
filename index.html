@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4b2fb5">
+<title>Amajing Video</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="ikon.svg" alt="">
+    <div><b>Amajing Video</b><small>Potong · Perpendek · Kecepatan · Sambung · Konversi</small></div>
+    <span id="engine" class="engine wait" title="Status mesin video">⏳ Menyiapkan mesin…</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="trim" class="on"><i>✂️</i> Potong</button>
+    <button data-tab="cut"><i>🧩</i> Perpendek</button>
+    <button data-tab="speed"><i>⏩</i> Kecepatan</button>
+    <button data-tab="merge"><i>🔗</i> Sambung</button>
+    <button data-tab="conv"><i>🔄</i> Konversi</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ POTONG ============ -->
+  <section id="tab-trim" class="tab on">
+    <p class="lead">Ambil satu bagian video: tentukan titik mulai dan selesai.</p>
+    <div class="card" data-loader="trim"></div>
+    <div class="card needs-file hidden" id="trim-ctl">
+      <div class="grid2">
+        <label>Mulai
+          <div class="trow"><input id="trim-a" class="time" inputmode="decimal" value="0:00.0">
+          <button class="mini" data-now="trim-a" title="Pakai posisi video sekarang">📍 Posisi</button></div>
+        </label>
+        <label>Selesai
+          <div class="trow"><input id="trim-b" class="time" inputmode="decimal" value="0:00.0">
+          <button class="mini" data-now="trim-b" title="Pakai posisi video sekarang">📍 Posisi</button></div>
+        </label>
+      </div>
+      <div class="muted small">Durasi hasil: <b id="trim-len">–</b> · <a href="#" id="trim-play">▶ Putar bagian ini</a></div>
+      <fieldset class="opts">
+        <label class="radio"><input type="radio" name="trim-mode" value="fast" checked>
+          <span><b>Cepat</b> (tanpa re-encode, hampir instan) — potongan bisa meleset ±1–2 detik ke keyframe terdekat.</span></label>
+        <label class="radio"><input type="radio" name="trim-mode" value="exact">
+          <span><b>Presisi</b> (re-encode ke MP4) — tepat per frame, tapi lebih lama.</span></label>
+      </fieldset>
+      <button class="go" id="trim-go">✂️ Potong video</button>
+    </div>
+    <div class="out" id="out-trim"></div>
+  </section>
+
+  <!-- ============ PERPENDEK ============ -->
+  <section id="tab-cut" class="tab">
+    <p class="lead">Buang beberapa bagian dari tengah video. Bagian yang tersisa disambung otomatis.</p>
+    <div class="card" data-loader="cut"></div>
+    <div class="card needs-file hidden" id="cut-ctl">
+      <div class="btnrow">
+        <button class="mark" id="cut-start">⏺ Tandai mulai buang</button>
+        <button class="mark" id="cut-end" disabled>⏹ Tandai akhir buang</button>
+      </div>
+      <div class="muted small" id="cut-pending"></div>
+      <details class="manual"><summary>Atau ketik waktunya</summary>
+        <div class="trow"><input id="cut-ma" class="time" placeholder="mulai, mis. 0:12.5"> <span>s/d</span>
+          <input id="cut-mb" class="time" placeholder="akhir, mis. 0:20"> <button class="mini" id="cut-add">+ Tambah</button></div>
+      </details>
+      <ol class="segs" id="cut-list"></ol>
+      <div class="muted small">Durasi asli <b id="cut-orig">–</b> → hasil <b id="cut-new">–</b></div>
+      <fieldset class="opts">
+        <label class="radio"><input type="radio" name="cut-mode" value="exact" checked>
+          <span><b>Presisi</b> (re-encode ke MP4) — sambungan rapi, tepat per frame.</span></label>
+        <label class="radio"><input type="radio" name="cut-mode" value="fast">
+          <span><b>Cepat</b> (tanpa re-encode) — jauh lebih cepat, tapi titik potong bisa meleset ke keyframe.</span></label>
+      </fieldset>
+      <button class="go" id="cut-go">🧩 Buang bagian & sambung</button>
+    </div>
+    <div class="out" id="out-cut"></div>
+  </section>
+
+  <!-- ============ KECEPATAN ============ -->
+  <section id="tab-speed" class="tab">
+    <p class="lead">Percepat (video jadi lebih pendek) atau perlambat video.</p>
+    <div class="card" data-loader="speed"></div>
+    <div class="card needs-file hidden" id="speed-ctl">
+      <div class="chips" id="speed-chips">
+        <button data-s="0.25">0.25×</button><button data-s="0.5">0.5×</button><button data-s="0.75">0.75×</button>
+        <button data-s="1.25">1.25×</button><button data-s="1.5" class="on">1.5×</button><button data-s="2">2×</button>
+        <button data-s="3">3×</button><button data-s="4">4×</button><button data-s="8">8×</button>
+      </div>
+      <div class="grid2">
+        <label>Kecepatan (×)
+          <input id="speed-x" type="number" min="0.1" max="16" step="0.05" value="1.5">
+        </label>
+        <label>…atau target durasi akhir
+          <input id="speed-target" class="time" placeholder="mis. 0:30">
+        </label>
+      </div>
+      <div class="muted small">Durasi asli <b id="speed-orig">–</b> → hasil <b id="speed-new">–</b></div>
+      <fieldset class="opts">
+        <label class="radio"><input type="radio" name="speed-audio" value="keep" checked>
+          <span><b>Suara ikut</b> dipercepat/diperlambat (nada suara tetap normal).</span></label>
+        <label class="radio"><input type="radio" name="speed-audio" value="mute">
+          <span><b>Tanpa suara</b>.</span></label>
+      </fieldset>
+      <button class="go" id="speed-go">⏩ Ubah kecepatan</button>
+    </div>
+    <div class="out" id="out-speed"></div>
+  </section>
+
+  <!-- ============ SAMBUNG ============ -->
+  <section id="tab-merge" class="tab">
+    <p class="lead">Gabungkan beberapa video jadi satu, sesuai urutan di daftar.</p>
+    <div class="card">
+      <label class="pick">
+        <input type="file" id="merge-file" accept="video/*,.mkv,.avi,.mov,.flv,.wmv,.3gp,.ts,.m4v" multiple>
+        <b>📂 Tambah video</b><span>bisa pilih beberapa sekaligus, atau seret ke sini</span>
+      </label>
+      <ol class="clips" id="merge-list"></ol>
+      <div class="muted small" id="merge-sum"></div>
+    </div>
+    <div class="card hidden" id="merge-ctl">
+      <label>Ukuran hasil
+        <select id="merge-res">
+          <option value="first">Ikuti video pertama</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+      </label>
+      <fieldset class="opts" id="merge-modes">
+        <label class="radio"><input type="radio" name="merge-mode" value="fast">
+          <span><b>Cepat</b> (tanpa re-encode) — hanya bisa jika semua video formatnya sama persis.</span></label>
+        <label class="radio"><input type="radio" name="merge-mode" value="exact" checked>
+          <span><b>Samakan format</b> (re-encode ke MP4) — aman untuk video beda ukuran/format; yang lebih kecil diberi bingkai hitam.</span></label>
+      </fieldset>
+      <div class="muted small" id="merge-note"></div>
+      <button class="go" id="merge-go">🔗 Sambung video</button>
+    </div>
+    <div class="out" id="out-merge"></div>
+  </section>
+
+  <!-- ============ KONVERSI ============ -->
+  <section id="tab-conv" class="tab">
+    <p class="lead">Ubah format video, perkecil ukuran file, ambil audionya saja, atau jadikan GIF.</p>
+    <div class="card" data-loader="conv"></div>
+    <div class="card needs-file hidden" id="conv-ctl">
+      <div class="muted small">Format tujuan</div>
+      <div class="chips fmt" id="conv-fmt">
+        <button data-f="mp4" class="on">MP4</button><button data-f="webm">WebM</button><button data-f="mov">MOV</button>
+        <button data-f="mkv">MKV</button><button data-f="avi">AVI</button><button data-f="gif">GIF</button>
+        <button data-f="mp3">MP3 🎵</button><button data-f="m4a">M4A 🎵</button><button data-f="wav">WAV 🎵</button>
+      </div>
+      <div class="grid2" id="conv-vopts">
+        <label>Resolusi
+          <select id="conv-res">
+            <option value="0">Asli</option><option value="1080">1080p</option><option value="720">720p</option>
+            <option value="480">480p</option><option value="360">360p</option>
+          </select>
+        </label>
+        <label>Kualitas / ukuran file
+          <select id="conv-q">
+            <option value="hi">Tinggi (file lebih besar)</option>
+            <option value="mid" selected>Seimbang</option>
+            <option value="lo">Hemat ukuran (file kecil)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid2 hidden" id="conv-gif">
+        <label>Lebar GIF
+          <select id="gif-w"><option>320</option><option selected>480</option><option>640</option></select>
+        </label>
+        <label>Frame per detik
+          <select id="gif-fps"><option>8</option><option selected>12</option><option>15</option></select>
+        </label>
+      </div>
+      <label class="check hidden" id="conv-remux-row"><input type="checkbox" id="conv-remux">
+        <span><b>Cepat:</b> ganti wadah saja tanpa re-encode (kualitas & ukuran tetap, hampir instan).</span></label>
+      <div class="muted small" id="conv-note"></div>
+      <button class="go" id="conv-go">🔄 Konversi</button>
+    </div>
+    <div class="out" id="out-conv"></div>
+  </section>
+
+  <!-- ============ PROGRES ============ -->
+  <div id="busy" class="busy hidden">
+    <div class="busy-box">
+      <b id="busy-title">Memproses…</b>
+      <div class="bar"><i id="busy-bar"></i></div>
+      <div class="muted small" id="busy-info">0%</div>
+      <button class="ghost" id="busy-cancel">Batal</button>
+    </div>
+  </div>
+
+  <details class="log"><summary>Log teknis</summary><pre id="log"></pre></details>
+  <p class="muted small center">Semua proses berjalan di perangkat kamu — video tidak di-upload ke mana pun.<br>
+    Batas praktis ±1–2 GB per file (di HP sebaiknya &lt; 500 MB).</p>
+</main>
+
+<footer class="foot">Dibuat oleh <b>Amajing Labs</b></footer>
+<script src="app.js"></script>
+</body>
+</html>
