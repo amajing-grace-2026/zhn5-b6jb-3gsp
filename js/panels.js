@@ -70,6 +70,13 @@ export function initPanels(aBox, pBox) {
   on('thumbs', () => { if (curTab === 'media') renderAssetSoon(); });
   on('select', () => { renderProps(); if (curTab === 'filter' || curTab === 'trans') renderAsset(); });
   on('commit', () => renderPropsSoon());
+  on('focusText', () => setTimeout(() => {
+    const it = selected();
+    if (!it || it.type !== 'text') return;
+    if (propTab.text !== 'text') { propTab.text = 'text'; renderProps(); }
+    const ta = propBox.querySelector('textarea');
+    if (ta) { ta.focus({ preventScroll: true }); ta.select(); }
+  }, 60));
   showAsset('media');
   renderProps();
 }
@@ -380,7 +387,7 @@ function moreTab(b, it, m) {
 function textPropTab(b, it) {
   const ta = el('textarea', { rows: 3, class: 'txt' });
   ta.value = it.text;
-  ta.oninput = () => { it.text = ta.value; live(); emit('live'); };
+  ta.oninput = () => { it.text = ta.value; live(); emit('textEdit'); };
   ta.onchange = () => commit('teks');
   b.append(ta);
   b.append(row('Font', el('select', { onchange: e => { it.font = e.target.value; live(); commit('font'); document.fonts.load('700 40px "' + it.font + '"').then(() => requestRender()); } },

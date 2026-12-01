@@ -72,6 +72,7 @@ export function addTextPreset(i) {
   const p = TEXT_PRESETS[i] ? JSON.parse(JSON.stringify(TEXT_PRESETS[i].p)) : {};
   addItem(makeText(S.t, p));
   emit('panel', 'edit');
+  emit('focusText');
 }
 
 export function deleteSelected() {

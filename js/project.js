@@ -160,7 +160,7 @@ export function makeText(start, preset) {
     stroke: false, strokeColor: '#000000', strokeW: .5, shadow: true, shadowColor: '#000000',
     bgOn: false, bgColor: '#000000', bgAlpha: .6, radius: .3,
     tf: { x: .5, y: .72, s: 1, r: 0 }, opacity: 1,
-    anim: { in: { t: 'fade', d: .4 }, out: { t: 'fade', d: .3 }, loop: 'none' }
+    anim: { in: { t: 'none', d: .4 }, out: { t: 'none', d: .3 }, loop: 'none' }
   }, preset || {});
 }
 export function makeSticker(start, emoji) {

@@ -136,10 +136,12 @@ function applyAnim(r, type, raw) {
     case 'type': r.reveal = Math.min(r.reveal, clamp(raw, 0, 1)); break;
   }
 }
+/* RS.still: id item yang sedang diedit (pratinjau dijeda) — tampil penuh tanpa animasi. */
+export const RS = { still: null };
 export function animState(it, t) {
   const r = { alpha: 1, dx: 0, dy: 0, s: 1, r: 0, blur: 0, reveal: 1 };
   const a = it.anim;
-  if (!a) return r;
+  if (!a || RS.still === it.id) return r;
   const rel = t - it.start, dur = it.dur;
   const inD = Math.min(a.in.d, dur * .5), outD = Math.min(a.out.d, dur * .5);
   if (a.in.t !== 'none' && rel < inD) applyAnim(r, a.in.t, rel / inD);

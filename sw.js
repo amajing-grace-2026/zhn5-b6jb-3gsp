@@ -1,6 +1,6 @@
 /* Service worker: app bisa dibuka offline. Mesin di vendor/ dan font cache-first;
    file aplikasi network-first. Naikkan versi tiap rilis. */
-var CACHE_NAME = 'amajing-video-v3';
+var CACHE_NAME = 'amajing-video-v4';
 var VENDOR = 'amajing-video-vendor-2';
 var SHELL = ['./', 'index.html', 'panduan.html', 'style.css', 'worker.js', 'manifest.json', 'ikon.svg', 'ikon-192.png', 'ikon-512.png', 'fonts/fonts.css',
   'js/app.js', 'js/util.js', 'js/project.js', 'js/media.js', 'js/render.js', 'js/preview.js', 'js/timeline.js',

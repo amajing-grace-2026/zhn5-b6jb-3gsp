@@ -242,7 +242,7 @@ async function doInstall() {
 }
 
 /* ---------------- cek versi baru ---------------- */
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.1.1';
 let updShown = false;
 async function checkUpdate() {
   if (updShown || !navigator.onLine || !/^https?:$/.test(location.protocol)) return;

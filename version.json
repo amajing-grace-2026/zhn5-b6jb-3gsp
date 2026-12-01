@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "date": "2026-12-02",
-  "notes": ["Halaman panduan lengkap", "Tombol instal aplikasi", "Pemberitahuan versi baru"]
+  "notes": ["Perbaikan: teks baru langsung bisa diketik dan terlihat", "Ketuk teks di layar untuk mengeditnya"]
 }

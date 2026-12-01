@@ -27,6 +27,8 @@ export function initTimeline(box) {
   on('select', render);
   on('thumbs', render);
   on('time', moveHead);
+  let te = 0;
+  on('textEdit', () => { clearTimeout(te); te = setTimeout(render, 250); });
   // klik/scrub di penggaris
   ruler.addEventListener('pointerdown', e => {
     pause();

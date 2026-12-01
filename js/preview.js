@@ -1,7 +1,7 @@
 /* Pratinjau: memutar timeline (elemen video/audio tersinkron), menggambar kanvas,
    dan interaksi langsung di layar (pilih, geser, skala, putar, cubit dua jari). */
 import { S, emit, on, total, byId, commit, canvasSize, isMediaItem, select } from './project.js';
-import { renderFrame } from './render.js';
+import { renderFrame, RS } from './render.js';
 import { clamp } from './util.js';
 
 let cv, ctx, wrap, dirty = true, t0 = 0, w0 = 0, lastHits = [], guides = null;
@@ -95,7 +95,9 @@ const P = {
 
 function draw() {
   lastHits = [];
+  RS.still = !S.playing && S.sel ? S.sel : null;
   renderFrame(ctx, S.t, P, lastHits);
+  RS.still = null;
   const it = !S.playing && S.sel && byId(S.sel);
   const h = it && lastHits.filter(x => x.id === it.id).pop();
   if (h) drawHandles(h);
@@ -229,9 +231,10 @@ function setupInteract() {
     for (let i = lastHits.length - 1; i >= 0; i--) if (inBox(lastHits[i], p[0], p[1])) { hit = lastHits[i]; break; }
     if (it && h && inBox(h, p[0], p[1])) hit = h;   // utamakan yang sedang dipilih
     if (!hit) { if (S.sel) select(null); dirty = true; return; }
-    if (hit.id !== S.sel) select(hit.id);
+    const wasSel = hit.id === S.sel;
+    if (!wasSel) select(hit.id);
     const t = byId(hit.id);
-    drag = { mode: 'move', it: t, p0: p, x0: t.tf.x, y0: t.tf.y, moved: false };
+    drag = { mode: 'move', it: t, p0: p, x0: t.tf.x, y0: t.tf.y, moved: false, wasSel };
     dirty = true;
   });
   cv.addEventListener('pointermove', e => {
@@ -260,7 +263,9 @@ function setupInteract() {
   });
   const end = e => {
     ptrs.delete(e.pointerId);
-    if (drag && ptrs.size === 0) { if (drag.mode !== 'move' || drag.moved) commit('ubah posisi'); drag = null; guides = null; dirty = true; }
+    if (drag && ptrs.size === 0) {
+      if (drag.mode === 'move' && !drag.moved && drag.wasSel && drag.it.type === 'text') { emit('panel', 'edit'); emit('focusText'); }
+      if (drag.mode !== 'move' || drag.moved) commit('ubah posisi'); drag = null; guides = null; dirty = true; }
   };
   cv.addEventListener('pointerup', end);
   cv.addEventListener('pointercancel', end);
