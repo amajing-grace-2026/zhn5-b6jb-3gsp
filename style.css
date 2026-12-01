@@ -243,3 +243,16 @@ body.dropping::after { content: 'Lepas file untuk menambahkan'; position: fixed;
   .pr { grid-template-columns: 84px 1fr 42px; }
   .ti .h-l, .ti .h-r { width: 16px; }
 }
+
+/* ---------- footer beranda & update ---------- */
+.hfoot { margin-top: 30px; text-align: center; border-top: 1px solid var(--bd); padding-top: 18px; }
+.flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.fl-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--bd); background: var(--bg2); color: var(--tx); text-decoration: none; border-radius: 99px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+.fl-btn:hover:not(:disabled) { border-color: var(--pri); }
+.fl-btn:disabled { opacity: .6; }
+a.ib { text-decoration: none; color: inherit; }
+.updbar { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 80; width: min(560px, calc(100vw - 20px)); display: flex; align-items: center; gap: 10px;
+  background: #2c2840; border: 1px solid var(--pri); border-radius: 12px; padding: 10px 12px; box-shadow: 0 8px 30px #000a; font-size: 13px; }
+.updbar > div { flex: 1; }
+.updbar .btn { white-space: nowrap; }
+.mbody ol { padding-left: 20px; }

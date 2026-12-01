@@ -58,6 +58,7 @@ function buildUI() {
     el('button', { id: 'b-undo', class: 'ib', title: 'Urungkan (Ctrl+Z)', text: '↶', onclick: () => undo() }),
     el('button', { id: 'b-redo', class: 'ib', title: 'Ulangi (Ctrl+Y)', text: '↷', onclick: () => redo() }),
     el('button', { class: 'ib hide-m', title: 'Simpan frame ini sebagai foto', text: '📷', onclick: () => saveFrame(snapshot) }),
+    el('a', { class: 'ib', title: 'Panduan', href: 'panduan.html', target: '_blank', rel: 'noopener', text: '❔' }),
     el('button', { class: 'btn pri', id: 'b-export', text: '⬆ Ekspor', onclick: () => openExport() })
   ]);
   const assets = el('aside', { id: 'assets', class: 'panel' });
@@ -190,7 +191,15 @@ export async function home() {
       el('button', { class: 'ib', title: 'Hapus draft', text: '🗑️', onclick: async () => { if (confirm('Hapus draft "' + p.name + '" beserta medianya dari perangkat ini?')) { await deleteProject(p.id); home(); } } })
     ]))),
     el('p', { class: 'muted small', html: 'Draft disimpan otomatis di browser ini' + (u && u.usage ? ' (terpakai ' + esc(size(u.usage)) + ')' : '') + '. Membersihkan data browser akan menghapusnya — ekspor video yang sudah jadi.' }),
-    el('footer', { class: 'muted small', html: 'Dibuat oleh <b>Amajing Labs</b>' })
+    el('footer', { class: 'hfoot' }, [
+      el('div', { class: 'flinks' }, [
+        el('a', { class: 'fl-btn', href: 'panduan.html', html: '📖 Panduan' }),
+        installBtn(),
+        el('a', { class: 'fl-btn', href: 'https://saweria.co/amajinglabs', target: '_blank', rel: 'noopener', html: '☕ Traktir kopi' }),
+        el('a', { class: 'fl-btn', href: 'https://forms.gle/fZAtNMCwKqhQhgpKA', target: '_blank', rel: 'noopener', html: '💬 Kirim masukan' })
+      ]),
+      el('p', { class: 'muted small', html: 'Dibuat oleh <b>Amajing Labs</b> · versi ' + APP_VERSION })
+    ])
   ]));
   $('#home') && $('#home').remove();
   document.body.append(box);
@@ -201,6 +210,71 @@ async function saveProjectNow() {
 window.addEventListener('visibilitychange', () => { if (document.hidden && S.project) saveProjectNow(); });
 
 /* ---------------- mulai ---------------- */
+/* ---------------- instal (PWA) ---------------- */
+let installEvt = null;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; refreshInstall(); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast('Aplikasi terpasang. Buka dari ikon Amajing Video.'); refreshInstall(); });
+function refreshInstall() { $$('.inst-btn').forEach(b => { const s = isStandalone(); b.innerHTML = s ? '✓ Sudah terpasang' : '📲 Instal aplikasi'; b.disabled = s; }); }
+function installBtn() {
+  const b = el('button', { class: 'fl-btn inst-btn', onclick: doInstall });
+  setTimeout(refreshInstall);
+  return b;
+}
+async function doInstall() {
+  if (installEvt) {
+    installEvt.prompt();
+    try { await installEvt.userChoice; } catch (e) { }
+    installEvt = null; refreshInstall(); return;
+  }
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const steps = ios
+    ? '<ol><li>Buka halaman ini di <b>Safari</b>.</li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li></ol>'
+    : /Android/.test(ua)
+      ? '<ol><li>Buka halaman ini di <b>Chrome</b>.</li><li>Ketuk menu <b>⋮</b> di kanan atas.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li></ol>'
+      : '<ol><li>Buka halaman ini di <b>Chrome</b> atau <b>Edge</b>.</li><li>Klik ikon instal (layar dengan panah ⬇ atau tanda ⊕) di ujung kanan kolom alamat.</li><li>Atau menu <b>⋮</b> → <b>Simpan dan bagikan</b> / <b>Aplikasi</b> → <b>Instal Amajing Video</b>.</li></ol>';
+  const box = el('div', { class: 'modal' }, el('div', { class: 'mbox' }, [
+    el('div', { class: 'mhd' }, [el('b', { text: '📲 Instal Amajing Video' }), el('button', { class: 'sheet-x', text: '✕', onclick: () => box.remove() })]),
+    el('div', { class: 'mbody', html: '<p>Setelah dipasang, aplikasi punya ikon sendiri, bisa dibuka tanpa internet, dan <b>otomatis ter-update</b> setiap dibuka saat online.</p>' + steps +
+      '<p class="hint">Kalau pilihan instal tidak muncul, mungkin aplikasi sudah terpasang. Coba cari "Amajing Video" di daftar aplikasi.</p>' })
+  ]));
+  document.body.append(box);
+}
+
+/* ---------------- cek versi baru ---------------- */
+const APP_VERSION = '2.1.0';
+let updShown = false;
+async function checkUpdate() {
+  if (updShown || !navigator.onLine || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const v = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    if (v.version && v.version !== APP_VERSION && newer(v.version, APP_VERSION)) showUpdate(v);
+  } catch (e) { }
+}
+const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+function showUpdate(v) {
+  updShown = true;
+  const bar = el('div', { class: 'updbar' }, [
+    el('div', { html: '<b>🎉 Versi baru ' + esc(v.version) + ' tersedia.</b> ' + esc((v.notes || []).slice(0, 3).join(' · ')) }),
+    el('button', { class: 'btn pri', text: 'Perbarui sekarang', onclick: applyUpdate }),
+    el('button', { class: 'ib', text: '✕', title: 'Nanti', onclick: () => bar.remove() })
+  ]);
+  document.body.append(bar);
+}
+async function applyUpdate() {
+  if (S.project) await saveProjectNow();
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (reg) await reg.update();
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => !/vendor/.test(k)).map(k => caches.delete(k)));
+  } catch (e) { }
+  location.reload();
+}
+setTimeout(checkUpdate, 4000);
+setInterval(checkUpdate, 30 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+
 persistStorage();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
 if (!window.VideoEncoder) toast('Browser ini belum mendukung ekspor video (WebCodecs). Pakai Chrome atau Edge terbaru.', 8000);

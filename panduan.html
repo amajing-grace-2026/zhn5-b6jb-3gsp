@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#15131f">
+<title>Panduan · Amajing Video</title>
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #15131f; --bg2: #1d1a2a; --bg3: #262236; --bd: #343048; --tx: #ece9f7; --mut: #a7a2bf; --pri: #8b6cff; --acc: #ffb84d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--tx); }
+  a { color: var(--pri); }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg2); border-bottom: 1px solid var(--bd); }
+  .hd { max-width: 880px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; }
+  .hd img { width: 30px; height: 30px; }
+  .hd b { flex: 1; font-size: 16px; }
+  .back { text-decoration: none; background: var(--pri); color: #fff; padding: 7px 12px; border-radius: 9px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  main { max-width: 880px; margin: 0 auto; padding: 16px 16px 60px; }
+  h1 { font-size: 26px; margin: 10px 0 4px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; padding-top: 8px; border-top: 1px solid var(--bd); scroll-margin-top: 64px; }
+  h3 { font-size: 15px; margin: 18px 0 4px; color: var(--acc); }
+  p, li { color: #d9d5ea; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .muted { color: var(--mut); }
+  nav.toc { background: var(--bg2); border: 1px solid var(--bd); border-radius: 12px; padding: 12px 16px; margin: 18px 0; columns: 2; column-gap: 24px; }
+  nav.toc a { display: block; text-decoration: none; padding: 2px 0; color: var(--tx); }
+  nav.toc a:hover { color: var(--pri); }
+  .tip { background: #8b6cff1c; border-left: 3px solid var(--pri); padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; }
+  .warn { background: #ffb84d18; border-left: 3px solid var(--acc); padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; }
+  kbd { background: var(--bg3); border: 1px solid var(--bd); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font: 13px ui-monospace, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 14px; }
+  td, th { border: 1px solid var(--bd); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--bg2); }
+  footer { text-align: center; color: var(--mut); font-size: 13px; margin-top: 40px; }
+  @media (max-width: 600px) { nav.toc { columns: 1; } h1 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<header><div class="hd"><img src="ikon.svg" alt=""><b>Panduan Amajing Video</b><a class="back" href="./">← Buka aplikasi</a></div></header>
+<main>
+<h1>Panduan Amajing Video</h1>
+<p class="muted">Editor video di browser. Semua proses berjalan di perangkatmu: video tidak di-upload ke server mana pun.</p>
+
+<nav class="toc">
+  <a href="#mulai">1. Memulai</a>
+  <a href="#layar">2. Bagian-bagian layar</a>
+  <a href="#timeline">3. Timeline</a>
+  <a href="#klip">4. Mengedit klip</a>
+  <a href="#teks">5. Teks &amp; stiker</a>
+  <a href="#audio">6. Musik &amp; suara</a>
+  <a href="#efek">7. Efek, transisi &amp; filter</a>
+  <a href="#overlay">8. Overlay &amp; green screen</a>
+  <a href="#kanvas">9. Kanvas &amp; rasio</a>
+  <a href="#ekspor">10. Ekspor</a>
+  <a href="#keyboard">11. Pintasan keyboard</a>
+  <a href="#instal">12. Instal &amp; update</a>
+  <a href="#simpan">13. Penyimpanan draft</a>
+  <a href="#masalah">14. Masalah umum</a>
+</nav>
+
+<h2 id="mulai">1. Memulai</h2>
+<ol>
+  <li>Buka aplikasi, lalu ketuk <b>＋ Proyek baru</b> dan pilih video, foto, atau audio (boleh banyak sekaligus). File langsung tersusun di timeline sesuai urutan dipilih.</li>
+  <li>Atau ketuk <b>Proyek kosong</b>, lalu tambahkan media nanti lewat tab <b>📁 Media</b>.</li>
+  <li>Di laptop, kamu juga bisa <b>menyeret file</b> dari folder langsung ke jendela aplikasi.</li>
+  <li>Proyek tersimpan otomatis. Untuk kembali ke daftar proyek, ketuk <b>☰</b> di kiri atas.</li>
+</ol>
+<p>Format yang bisa dibuka: MP4, MOV, WebM, MKV, AVI, 3GP, FLV, WMV, TS (video); JPG, PNG, WebP, GIF (foto); MP3, WAV, M4A, AAC, OGG, FLAC (audio). Format yang tidak didukung browser (misalnya AVI atau WMV) otomatis <b>dikonversi dulu</b>. Ini butuh unduhan mesin konversi ±32 MB sekali saja.</p>
+
+<h2 id="layar">2. Bagian-bagian layar</h2>
+<table>
+  <tr><th>Bagian</th><th>Fungsi</th></tr>
+  <tr><td>Atas</td><td>☰ daftar proyek, nama proyek, ↶ urungkan, ↷ ulangi, 📷 simpan frame sebagai foto, <b>⬆ Ekspor</b>.</td></tr>
+  <tr><td>Kiri (laptop) / tombol bawah (HP)</td><td>Pustaka: Media, Audio, Teks, Stiker, Efek, Transisi, Filter, Kanvas.</td></tr>
+  <tr><td>Tengah</td><td>Layar pratinjau. Ketuk objek untuk memilih, lalu geser, perbesar, atau putar langsung di layar.</td></tr>
+  <tr><td>Kanan (laptop) / tombol <b>✏️ Edit</b> (HP)</td><td>Pengaturan item yang sedang dipilih.</td></tr>
+  <tr><td>Baris alat</td><td>▶ putar/jeda, waktu, ✂️ potong, ⇤ ⇥ buang kiri/kanan, 🗑️ hapus, ⧉ duplikat, ❄️ bekukan frame, zoom timeline.</td></tr>
+  <tr><td>Bawah</td><td>Timeline berlapis: ✨ efek, T teks/stiker, 🖼️ overlay, 🎬 video utama, 🎵 audio.</td></tr>
+</table>
+
+<h2 id="timeline">3. Timeline</h2>
+<ul>
+  <li><b>Pindah posisi waktu:</b> ketuk atau geser di penggaris waktu (baris angka paling atas), atau ketuk area kosong timeline.</li>
+  <li><b>Pilih item:</b> ketuk item. Item terpilih bergaris putih dengan pegangan di kiri dan kanan.</li>
+  <li><b>Memendekkan / memanjangkan (trim):</b> tarik pegangan kiri atau kanan item terpilih.</li>
+  <li><b>Memindah:</b> seret item terpilih. Di video utama, menyeret klip akan <b>menyusun ulang urutan</b> (garis kuning menunjukkan posisi baru). Item lain bisa digeser bebas.</li>
+  <li><b>Memotong (split):</b> taruh garis waktu di titik potong, lalu ketuk <b>✂️</b>. Yang dipotong adalah item terpilih (kalau dilewati garis waktu), selain itu klip utama.</li>
+  <li><b>Buang bagian kiri/kanan:</b> <b>⇤</b> membuang bagian sebelum garis waktu, <b>⇥</b> membuang bagian sesudahnya (hanya di laptop; di HP pakai ✂️ lalu 🗑️).</li>
+  <li><b>Zoom:</b> tombol － / ＋, penggeser zoom, <kbd>Ctrl</kbd> + gulir mouse, atau cubit dua jari di HP. <b>⤢</b> memuat seluruh video.</li>
+  <li>Item otomatis menempel (snap) ke garis waktu dan ke tepi item lain supaya rapi.</li>
+</ul>
+<div class="tip"><b>Di HP:</b> menggeser timeline tanpa memilih item akan menggulir timeline. Untuk memindah item, <b>ketuk dulu</b> sampai terpilih, baru geser.</div>
+<div class="tip">Video utama bersifat <b>magnetis</b>: klip selalu tersambung tanpa celah. Kalau satu klip dihapus atau dipendekkan, klip sesudahnya ikut maju.</div>
+
+<h2 id="klip">4. Mengedit klip</h2>
+<p>Pilih klip, lalu buka panel Edit. Di atas panel ada tombol cepat: <b>Split, Duplikat, Hapus, Bekukan</b> (sisipkan foto diam 3 detik dari frame saat ini), <b>Balik</b> (putar mundur), <b>Pisah audio</b> (suara dipindah ke lajur audio), dan <b>Jadi overlay / Jadi utama</b>.</p>
+<h3>Dasar</h3>
+<p>Skala, posisi, rotasi, opasitas. <b>Pas layar</b> membuat video utuh terlihat, <b>Isi layar</b> memenuhi layar (bagian tepi terpotong). Ada juga cermin, balik atas-bawah, dan putar 90°. Ketuk dua kali pada penggeser untuk mengembalikan nilai awal.</p>
+<h3>Kecepatan</h3>
+<p>0,1× sampai 10×. Durasi klip otomatis menyesuaikan. Biarkan <b>Pertahankan nada suara</b> menyala supaya suara tidak cempreng saat dipercepat atau berat saat diperlambat.</p>
+<h3>Suara</h3>
+<p>Volume 0–200%, muncul pelan (fade in), hilang pelan (fade out), dan bisukan.</p>
+<h3>Warna</h3>
+<p>16 filter dengan kekuatan yang bisa diatur, plus penyesuaian kecerahan, kontras, saturasi, suhu warna, rona, blur, dan vinyet. <b>Terapkan ke semua klip</b> menyamakan warna seluruh video.</p>
+<h3>Animasi</h3>
+<p>Animasi <b>masuk</b> dan <b>keluar</b> (muncul pelan, membesar, dari kiri/kanan/atas/bawah, putar, meletup, dari kabur, jatuh memantul) dengan durasinya, plus animasi <b>berulang</b> sepanjang klip: zoom perlahan (efek Ken Burns, cocok untuk foto), berdenyut, bergoyang, mengambang, bergetar.</p>
+<h3>Lanjutan</h3>
+<p>Mode campur, hapus latar warna (green screen), masker bentuk, dan potong bingkai (crop). Penjelasan di bagian <a href="#overlay">Overlay</a>.</p>
+
+<h2 id="teks">5. Teks &amp; stiker</h2>
+<ul>
+  <li>Tab <b>🔤 Teks</b> → <b>＋ Tambah teks</b> atau pilih salah satu dari 12 gaya siap pakai. Teks muncul di posisi garis waktu selama 3 detik.</li>
+  <li>Ketik isinya di panel Edit → <b>Teks</b>. Atur font (20 pilihan), ukuran, warna, tebal/miring, dan rata kiri/tengah/kanan.</li>
+  <li>Tab <b>Gaya</b>: garis tepi, bayangan, efek neon, kotak latar (warna, transparansi, sudut bulat), spasi huruf, dan jarak baris.</li>
+  <li>Geser teks langsung di layar pratinjau. Bulatan <b>⤡</b> untuk ukuran, <b>⟳</b> untuk memutar. Di HP bisa juga cubit dua jari.</li>
+  <li>Animasi <b>Mesin tik</b> memunculkan huruf satu per satu.</li>
+  <li><b>Subtitle:</b> tab Teks → <b>📄 Impor subtitle (.srt)</b>. Setiap baris subtitle otomatis jadi teks di waktunya masing-masing.</li>
+  <li><b>Stiker:</b> tab <b>😊 Stiker</b> berisi emoji per kategori. <b>Stiker dari gambar sendiri</b> menerima PNG (latar transparan ikut terbawa).</li>
+</ul>
+
+<h2 id="audio">6. Musik &amp; suara</h2>
+<ul>
+  <li>Tab <b>🎵 Audio</b> → <b>＋ Impor musik / audio</b>. Musik ditaruh mulai dari posisi garis waktu.</li>
+  <li><b>🎙️ Rekam suara:</b> video diputar sambil kamu bicara. Tekan lagi untuk berhenti. Rekaman muncul di lajur audio. Browser akan meminta izin mikrofon.</li>
+  <li><b>🔊 Pisahkan audio:</b> suara klip dipindah ke lajur audio sendiri (klipnya jadi bisu), jadi bisa dipotong atau digeser terpisah.</li>
+  <li>Pilih item audio untuk mengatur volume, fade, dan kecepatan.</li>
+</ul>
+<div class="warn">Gunakan musik milikmu sendiri atau yang bebas hak cipta, terutama kalau video akan diunggah ke media sosial.</div>
+
+<h2 id="efek">7. Efek, transisi &amp; filter</h2>
+<h3>Efek layar</h3>
+<p>Tab <b>✨ Efek</b> berisi 18 efek: getar, denyut zoom, zoom maju, kilat, glitch, pecah warna, kaset VHS, bintik film, hitam putih, kabur, vinyet, bingkai sinema, cermin, bagi tiga, negatif, kilau, muncul dari gelap, tenggelam ke gelap. Efek ditaruh di garis waktu selama 2 detik dan memengaruhi semua gambar di bawahnya (teks tetap jelas). Tarik tepinya untuk mengubah durasi. Atur intensitasnya di panel Edit.</p>
+<h3>Transisi</h3>
+<p>Ketuk tanda <b>+</b> di sambungan antar-klip pada video utama, atau buka tab <b>⧓ Transisi</b>. Ada 19 pilihan (larut, lewat hitam, kilat putih, dorong, sapu, zoom, lingkaran, jarum jam, kabur, putar, glitch) dengan durasi 0,1–3 detik. <b>Terapkan ke semua sambungan</b> memasang transisi yang sama di setiap sambungan.</p>
+<h3>Filter</h3>
+<p>Pilih klip, lalu ketuk filter di tab <b>🎨 Filter</b>. Contoh kecilnya memakai frame klip itu sendiri.</p>
+
+<h2 id="overlay">8. Overlay &amp; green screen</h2>
+<ul>
+  <li><b>Overlay</b> adalah video atau foto yang tampil di atas video utama (gambar-di-atas-gambar). Tambahkan lewat tombol <b>＋ Overlay</b> di kartu media.</li>
+  <li><b>Hapus latar hijau/biru:</b> pilih overlay → Edit → <b>Lanjutan</b> → aktifkan <i>Hapus latar warna</i>. Pilih warna latarnya (di laptop ada tombol 💧 untuk mengambil warna langsung dari layar), lalu atur <i>Kekuatan</i> dan <i>Kehalusan tepi</i> sampai latar hilang bersih.</li>
+  <li><b>Masker bentuk:</b> lingkaran, persegi, hati, bintang, garis, pita tengah. Atur ukuran dan tepi lembut, atau balik masker.</li>
+  <li><b>Mode campur:</b> misalnya <i>Layar</i> untuk menempelkan efek api atau cahaya berlatar hitam.</li>
+</ul>
+
+<h2 id="kanvas">9. Kanvas &amp; rasio</h2>
+<p>Tab <b>🖼️ Kanvas</b> berisi rasio <b>Asli</b> (mengikuti klip pertama), 9:16 (TikTok, Reels, Shorts, Status WA), 16:9 (YouTube), 1:1, 4:5 (feed Instagram), 3:4, 4:3, 21:9, dan 2:1. Bagian layar yang tidak tertutup video diisi <b>latar blur</b> dari video itu sendiri atau warna pilihanmu.</p>
+
+<h2 id="ekspor">10. Ekspor</h2>
+<ol>
+  <li>Ketuk <b>⬆ Ekspor</b> di kanan atas.</li>
+  <li>Pilih format, resolusi, frame per detik, dan kualitas. Perkiraan ukuran file muncul di bawahnya.</li>
+  <li>Ketuk <b>Ekspor sekarang</b>. Setelah selesai, ketuk <b>⬇️ Unduh</b>, atau <b>📤 Bagikan</b> di HP (langsung ke WhatsApp, dll).</li>
+</ol>
+<table>
+  <tr><th>Format</th><th>Cocok untuk</th></tr>
+  <tr><td>MP4</td><td>Paling umum: WhatsApp, Instagram, TikTok, YouTube. Pilih ini kalau ragu.</td></tr>
+  <tr><td>WebM, MOV, MKV</td><td>Web, perangkat Apple / editor lain, arsip.</td></tr>
+  <tr><td>GIF</td><td>Animasi pendek tanpa suara. Sebaiknya video pendek (&lt; 10 detik) dan resolusi kecil.</td></tr>
+  <tr><td>AVI</td><td>Pemutar lama.</td></tr>
+  <tr><td>MP3, M4A, WAV</td><td>Ambil audionya saja (musik + suara hasil campuran).</td></tr>
+</table>
+<div class="tip"><b>Agar file kecil:</b> pilih 720p dan kualitas <i>Hemat</i> atau <i>Standar</i>. Untuk Status WA cukup 720p. Panjang video yang diekspor mengikuti item paling akhir di timeline (termasuk musik), jadi pendekkan musik kalau ada layar hitam di akhir.</div>
+<p>Biarkan layar tetap menyala selama ekspor. Di HP, aplikasi berusaha menjaga layar tetap hidup.</p>
+
+<h2 id="keyboard">11. Pintasan keyboard (laptop)</h2>
+<table>
+  <tr><td><kbd>Spasi</kbd></td><td>Putar / jeda</td><td><kbd>S</kbd> atau <kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Potong di garis waktu</td></tr>
+  <tr><td><kbd>Q</kbd> / <kbd>W</kbd></td><td>Buang bagian kiri / kanan</td><td><kbd>Delete</kbd></td><td>Hapus item terpilih</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Urungkan</td><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Ulangi</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplikat</td><td><kbd>←</kbd> <kbd>→</kbd></td><td>Mundur / maju 1 frame (+<kbd>Shift</kbd> = 1 detik)</td></tr>
+  <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>Ke awal / akhir</td><td><kbd>+</kbd> / <kbd>-</kbd></td><td>Zoom timeline</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Batal pilih</td><td><kbd>Ctrl</kbd>+gulir</td><td>Zoom timeline / ukuran objek di pratinjau</td></tr>
+</table>
+
+<h2 id="instal">12. Instal &amp; update</h2>
+<p>Aplikasi bisa dipasang seperti aplikasi biasa (ikon di layar utama / desktop) dan tetap bisa dipakai tanpa internet setelah dibuka sekali.</p>
+<ul>
+  <li><b>Laptop (Chrome / Edge):</b> ketuk <b>📲 Instal aplikasi</b> di bagian bawah beranda, atau ikon instal di ujung kanan kolom alamat.</li>
+  <li><b>Android (Chrome):</b> ketuk <b>📲 Instal aplikasi</b>, atau menu <b>⋮</b> → <i>Instal aplikasi / Tambahkan ke layar utama</i>.</li>
+  <li><b>iPhone / iPad (Safari):</b> tombol <b>Bagikan</b> → <i>Tambah ke Layar Utama</i>.</li>
+</ul>
+<p><b>Update otomatis:</b> aplikasi yang terpasang selalu mengambil versi terbaru setiap kali dibuka saat online. Kamu tidak perlu ingat alamat websitenya; cukup buka dari ikonnya. Kalau aplikasi sedang terbuka lama lalu ada versi baru, muncul pemberitahuan <b>"Versi baru tersedia"</b>. Ketuk <b>Perbarui sekarang</b>; draft aman karena tersimpan otomatis.</p>
+
+<h2 id="simpan">13. Penyimpanan draft</h2>
+<ul>
+  <li>Proyek dan file medianya disimpan di <b>browser perangkat ini</b>, bukan di internet. Draft di laptop tidak muncul di HP dan sebaliknya.</li>
+  <li>Kalau data browser dibersihkan (hapus riwayat/cookie/data situs), draft ikut hilang. <b>Ekspor video yang sudah jadi.</b></li>
+  <li>Hapus draft lama dari beranda (ikon 🗑️) untuk mengosongkan ruang penyimpanan.</li>
+</ul>
+
+<h2 id="masalah">14. Masalah umum</h2>
+<h3>Ekspor gagal / "browser tidak bisa meng-encode"</h3>
+<p>Pakai Chrome atau Edge versi terbaru. Coba resolusi lebih rendah (720p). Di HP, tutup aplikasi lain dulu.</p>
+<h3>Video tidak muncul di pratinjau</h3>
+<p>Tunggu sebentar (thumbnail dan pratinjau dimuat bertahap), atau geser sedikit garis waktunya.</p>
+<h3>Suara di atas 100% tidak terdengar lebih keras</h3>
+<p>Di pratinjau, volume maksimal 100%. Di hasil ekspor, volume tinggi tetap terdengar penuh.</p>
+<h3>Aplikasi terasa berat</h3>
+<p>Video 4K atau sangat panjang memang berat untuk browser, terutama di HP. Potong bagian yang tidak perlu, atau gunakan video 1080p.</p>
+<h3>Yang belum tersedia</h3>
+<p>Fitur berbasis AI (takarir otomatis dari suara, hapus latar tanpa green screen, teks jadi suara), pustaka musik/template bawaan, keyframe, kurva kecepatan, stabilisasi, dan sinkron antar-perangkat.</p>
+
+<footer>Dibuat oleh <b>Amajing Labs</b> · <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a> · <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a></footer>
+</main>
+</body>
+</html>
