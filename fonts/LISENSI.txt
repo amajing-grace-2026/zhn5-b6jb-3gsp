@@ -1,0 +1,2 @@
+Font di folder ini berasal dari Google Fonts dan berlisensi SIL Open Font License 1.1 (Roboto Slab: Apache 2.0).
+Boleh dipakai dan didistribusikan ulang bersama aplikasi ini.
